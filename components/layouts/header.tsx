@@ -163,7 +163,7 @@ export function Header() {
               onClick={() => posthog.capture("consultation_booking_started", { placement: "header" })}
               className="ml-2 inline-flex h-9 cursor-pointer items-center justify-center rounded-[6px] bg-[#1C1C1C] px-5 text-sm font-medium text-white transition-colors hover:bg-[#3775E9]"
             >
-              Book Your Free Call
+              Book Discovery Call
             </Link>
           </div>
         </div>
@@ -183,35 +183,46 @@ export function Header() {
               // We want 1 specific link per column, repeated to form a seamless marquee
               const item = tickerItems[i];
               const slotItems = Array(6).fill(item);
+              // The current page's item stops scrolling and shows the same underline as desktop
+              const isActive = isActiveNavItem(item.href);
 
               return (
                 <Link
                   key={i}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "relative flex min-w-0 items-center justify-center border-r border-black/15 transition-colors hover:text-[#1C1C1C]",
                     i === 2 && "border-r-0"
                   )}
                 >
-                  <span className="sr-only">{item.label}</span>
-                  {/* Centralized clipping window for the marquee */}
-                  <div className="relative w-full max-w-[80%] overflow-hidden text-center" aria-hidden="true">
-                    <div
-                      className="mobile-nav-marquee flex min-w-max items-center py-1"
-                      style={{
-                        animationDuration: "15s", // Uniform speed keeps them perfectly offset
-                      }}
-                    >
-                      {slotItems.map((item, index) => (
-                        <span
-                          key={`${item.href}-${i}-${index}`}
-                          className="shrink-0 pr-6 text-[13px] font-medium tracking-tight text-[#252525]"
+                  {isActive ? (
+                    <span className="py-1 pb-2 text-[13px] font-medium tracking-tight text-[#252525]">
+                      <OsmoUnderline active>{item.label}</OsmoUnderline>
+                    </span>
+                  ) : (
+                    <>
+                      <span className="sr-only">{item.label}</span>
+                      {/* Centralized clipping window for the marquee */}
+                      <div className="relative w-full max-w-[80%] overflow-hidden text-center" aria-hidden="true">
+                        <div
+                          className="mobile-nav-marquee flex min-w-max items-center py-1"
+                          style={{
+                            animationDuration: "15s", // Uniform speed keeps them perfectly offset
+                          }}
                         >
-                          {item.label}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                          {slotItems.map((item, index) => (
+                            <span
+                              key={`${item.href}-${i}-${index}`}
+                              className="shrink-0 pr-6 text-[13px] font-medium tracking-tight text-[#252525]"
+                            >
+                              {item.label}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </Link>
               );
             })}
@@ -296,7 +307,7 @@ export function Header() {
                         />
                       }
                     >
-                      Book Your Free Call
+                      Book Discovery Call
                     </SheetClose>
                   </div>
                 </div>
