@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useGSAP } from "@gsap/react"
-import { useIsMobile } from "@/hooks/use-mobile"
-import { useTrackVisualEngagement } from "@/analytics/hooks"
+import { GapStructure } from "./gap-structure"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -41,8 +39,8 @@ export function GapSection() {
 
   return (
     <section ref={containerRef} data-analytics-section="home_gap" className="flex w-full justify-center overflow-hidden bg-background py-8 sm:py-16">
-      <div className="flex w-full max-w-[950px] flex-col gap-5 px-6">
-        <div className="gap-reveal mx-auto flex max-w-[720px] flex-col items-start gap-4 text-left w-full">
+      <div className="flex w-full max-w-[1100px] flex-col gap-8 lg:gap-12 px-6">
+        <div className="gap-reveal mx-auto flex w-full max-w-[760px] flex-col items-center gap-4 text-center">
           <p className="text-[14px] font-mono font-bold tracking-[0.25em] text-[#8e8e8e] uppercase">
             The Gap
           </p>
@@ -50,13 +48,13 @@ export function GapSection() {
             className="text-4xl leading-[1.15] font-bold tracking-tight text-[#252525] sm:text-[38px] lg:text-[42px]"
             style={{ fontFamily: "var(--font-heading, serif)" }}
           >
-            The biggest threat to growth isn&apos;t competition. It&apos;s confusion.
+            Every confused click is revenue walking out the door.
           </h2>
         </div>
 
-        <div className="flex w-full flex-col gap-10 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-center lg:gap-8">
-          <div className="gap-reveal flex items-center justify-center lg:justify-start">
-            <BrokenBox />
+        <div className="flex w-full flex-col gap-10 lg:grid lg:grid-cols-[524px_minmax(0,1fr)] lg:items-center lg:gap-12">
+          <div className="gap-reveal w-full">
+            <GapStructure />
           </div>
 
           <div className="flex flex-col justify-center">
@@ -65,16 +63,15 @@ export function GapSection() {
               style={{ fontFamily: '"Inter", sans-serif' }}
             >
               <p className="gap-reveal">
-                The distance between a loyal customer and a lost one is a single gap of confusion.
+                B2B products rarely lose accounts to a better competitor. They lose them in the
+                weeks after the contract is signed: setup takes longer than expected, some users
+                never get past the first few screens, and the dashboard&apos;s best answers stay
+                hard to find. None of it shows up as a complaint. It shows up at renewal.
               </p>
               <p className="gap-reveal">
-                It&apos;s not the competition that stalls your scale; it&apos;s the friction of a
-                fragmented experience. When a dashboard feels like a puzzle with missing pieces,
-                your users don&apos;t just get frustrated and they drift.
-              </p>
-              <p className="gap-reveal">
-                We specialise in closing the clarity gap. We transform cluttered interfaces
-                into seamless pathways, turning &apos;Now what?&apos; into a clear road to ROI.
+                We redesign onboarding and dashboards around adoption, turning cluttered setups
+                into clear routes so every team reaches value faster. Your product stops being a
+                tool they bought and becomes a verb they use.
               </p>
             </div>
           </div>
@@ -84,108 +81,3 @@ export function GapSection() {
   )
 }
 
-function BrokenBox() {
-  const isMobile = useIsMobile()
-  const [isHovered, setIsHovered] = React.useState(false)
-  const [isInView, setIsInView] = React.useState(false)
-  const boxRef = React.useRef<HTMLDivElement>(null)
-  const trackVisualEngagement = useTrackVisualEngagement({
-    visualId: "broken_box",
-    sectionId: "home_gap",
-  })
-
-  React.useEffect(() => {
-    if (!boxRef.current) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting)
-      },
-      {
-        threshold: 0.35,
-      }
-    )
-
-    observer.observe(boxRef.current)
-
-    return () => observer.disconnect()
-  }, [])
-
-  // Auto-animate on mobile when in view, toggling every 2 seconds
-  React.useEffect(() => {
-    if (!isMobile || !isInView) return
-    trackVisualEngagement("auto_in_view")
-
-    const interval = setInterval(() => {
-      setIsHovered((prev) => !prev)
-    }, 2000)
-
-    return () => clearInterval(interval)
-  }, [isMobile, isInView, trackVisualEngagement])
-
-  const handleDesktopEnter = () => {
-    setIsHovered(true)
-    trackVisualEngagement("hover")
-  }
-
-  return (
-    <div
-      ref={boxRef}
-      className={cn(
-        "relative flex h-[350px] w-[350px] items-center justify-center group select-none",
-        isMobile ? "cursor-default" : "cursor-pointer"
-      )}
-      onMouseEnter={isMobile ? undefined : handleDesktopEnter}
-      onMouseLeave={isMobile ? undefined : () => setIsHovered(false)}
-      onTouchStart={isMobile ? undefined : () => setIsHovered(true)}
-      onTouchEnd={isMobile ? undefined : () => setIsHovered(false)}
-      onTouchCancel={isMobile ? undefined : () => setIsHovered(false)}
-    >
-      <div className="wrapper relative h-[240px] w-[240px] transform-gpu">
-        {/* Occluders (Corners) */}
-        <div className={cn(
-          "occluder absolute -top-[40px] -left-[40px] z-20 h-[80px] w-[80px] bg-background transition-all duration-1000 cubic-bezier(0.4, 0, 0.2, 1)",
-          isHovered ? "opacity-0 scale-50 pointer-events-none" : "opacity-100 scale-100"
-        )} />
-        <div className={cn(
-          "occluder absolute -top-[40px] -right-[40px] z-20 h-[80px] w-[80px] bg-background transition-all duration-1000 cubic-bezier(0.4, 0, 0.2, 1)",
-          isHovered ? "opacity-0 scale-50 pointer-events-none" : "opacity-100 scale-100"
-        )} />
-        <div className={cn(
-          "occluder absolute -bottom-[40px] -right-[40px] z-20 h-[80px] w-[80px] bg-background transition-all duration-1000 cubic-bezier(0.4, 0, 0.2, 1)",
-          isHovered ? "opacity-0 scale-50 pointer-events-none" : "opacity-100 scale-100"
-        )} />
-        <div className={cn(
-          "occluder absolute -bottom-[40px] -left-[40px] z-20 h-[80px] w-[80px] bg-background transition-all duration-1000 cubic-bezier(0.4, 0, 0.2, 1)",
-          isHovered ? "opacity-0 scale-50 pointer-events-none" : "opacity-100 scale-100"
-        )} />
-
-        <div
-          className={cn(
-            "lines relative h-[240px] w-[240px] transition-opacity duration-1000",
-            !isInView ? "animate-none" : "animate-move-square"
-          )}
-        >
-
-
-          <svg
-            className="absolute inset-0 h-full w-full"
-            viewBox="0 0 240 240"
-            fill="none"
-            aria-hidden="true"
-          >
-            <rect
-              x="1.75"
-              y="1.75"
-              width="236.5"
-              height="236.5"
-              rx="0"
-              stroke="#252525"
-              strokeWidth="2.5"
-            />
-          </svg>
-        </div>
-      </div>
-    </div>
-  )
-}

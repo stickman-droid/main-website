@@ -89,7 +89,7 @@ export function ContactSection() {
                 onClick={() => posthog.capture("consultation_booking_started", { placement: "contact_section" })}
                 className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[6px] bg-zinc-900 px-6 text-base font-semibold text-zinc-100 shadow-xl shadow-zinc-900/10 transition-all hover:scale-[1.02] hover:bg-[#3775E9] active:scale-[0.98]"
               >
-                Book Your Free Call
+                Book Discovery Call
               </Link>
           <p className="text-[10px] font-mono font-regular tracking-[0.3em] text-[#252525] uppercase">
             No Pitch, Just Value

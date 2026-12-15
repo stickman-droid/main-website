@@ -90,7 +90,7 @@ export function Hero() {
                 onClick={() => posthog.capture("consultation_booking_started", { placement: "hero" })}
                 className="inline-flex h-[54px] cursor-pointer items-center justify-center rounded-[6px] bg-zinc-900 px-8 text-base font-semibold text-zinc-100 shadow-xl shadow-zinc-900/10 transition-all hover:scale-[1.02] hover:bg-[#3775E9] active:scale-[0.98]"
               >
-                Book Your Free Call
+                Book Discovery Call
               </Link>
               <Link
                 href="/case-studies"

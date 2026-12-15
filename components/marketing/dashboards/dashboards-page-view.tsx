@@ -78,7 +78,7 @@ export function DashboardsPageView() {
                     rel="noreferrer"
                     className="inline-flex h-11 cursor-pointer items-center justify-center rounded-[6px] bg-[#1C1C1C] px-8 text-sm font-medium text-white transition-colors hover:bg-[#3775E9] sm:h-12 sm:px-10 sm:text-base"
                   >
-                    Book a Free Strategy Call
+                    Book Discovery Call
                   </Link>
                   <p
                     style={{
