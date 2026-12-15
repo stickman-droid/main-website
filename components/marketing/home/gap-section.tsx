@@ -48,7 +48,7 @@ export function GapSection() {
             className="text-4xl leading-[1.15] font-bold tracking-tight text-[#252525] sm:text-[38px] lg:text-[42px]"
             style={{ fontFamily: "var(--font-heading, serif)" }}
           >
-            Every confused click is a renewal at risk.
+            Every confused click is revenue walking out the door.
           </h2>
         </div>
 
@@ -64,13 +64,14 @@ export function GapSection() {
             >
               <p className="gap-reveal">
                 B2B products rarely lose accounts to a better competitor. They lose them in the
-                weeks after the contract is signed, when setup drags, the team never fully adopts
-                it, and the dashboard can&apos;t answer the questions that justified the purchase.
+                weeks after the contract is signed: setup takes longer than expected, some users
+                never get past the first few screens, and the dashboard&apos;s best answers stay
+                hard to find. None of it shows up as a complaint. It shows up at renewal.
               </p>
               <p className="gap-reveal">
                 We redesign onboarding and dashboards around adoption, turning cluttered setups
-                into clear routes so every team reaches value faster, and your product becomes a
-                verb inside every client&apos;s company.
+                into clear routes so every team reaches value faster. Your product stops being a
+                tool they bought and becomes a verb they use.
               </p>
             </div>
           </div>
